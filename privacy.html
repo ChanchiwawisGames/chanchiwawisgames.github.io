@@ -88,13 +88,14 @@
 <div class="page">
 
   <header>
+    <p style="margin:0 0 12px;font-size:0.88rem;"><a href="index.html">&larr; Chanchiwawis Games</a></p>
     <h1>The Last Tower: Horde Defense</h1>
     <p class="subtitle">Pol&#237;tica de Privacidad / Privacy Policy</p>
     <dl class="meta">
       <div><dt>Aplicaci&#243;n / Application ID</dt><dd>com.chanchiwawis.thelasttower</dd></div>
-      <div><dt>Desarrollador / Developer</dt><dd>Chanchiwawi Studios</dd></div>
+      <div><dt>Desarrollador / Developer</dt><dd>Chanchiwawis Games</dd></div>
       <div><dt>Contacto / Contact</dt><dd>chanchibussines@gmail.com</dd></div>
-      <div><dt>&#218;ltima actualizaci&#243;n / Last updated</dt><dd>Noviembre de 2026 / November 2026</dd></div>
+      <div><dt>&#218;ltima actualizaci&#243;n / Last updated</dt><dd>Diciembre de 2026 / December 2026</dd></div>
     </dl>
     <div class="lang-nav" role="tablist" aria-label="Idioma / Language">
       <button class="lang-btn" role="tab" id="btn-es" aria-selected="true" aria-controls="pane-es" type="button">Espa&#241;ol</button>
@@ -106,12 +107,12 @@
   <main id="pane-es" class="lang-pane active" lang="es" role="tabpanel" aria-labelledby="btn-es">
 
     <div class="intro">
-      <p>Esta pol&#237;tica explica qu&#233; datos trata la aplicaci&#243;n de Android <strong>The Last Tower: Horde Defense</strong>, de <strong>Chanchiwawi Studios</strong>, para qu&#233; los usa, con qui&#233;n se comparten y c&#243;mo puedes pedir que los eliminemos.</p>
+      <p>Esta pol&#237;tica explica qu&#233; datos trata la aplicaci&#243;n de Android <strong>The Last Tower: Horde Defense</strong>, de <strong>Chanchiwawis Games</strong>, para qu&#233; los usa, con qui&#233;n se comparten y c&#243;mo puedes pedir que los eliminemos.</p>
       <p><strong>En resumen:</strong> no te pedimos tu nombre real, correo, tel&#233;fono, ubicaci&#243;n, contactos, c&#225;mara ni micr&#243;fono. S&#237; existe un <strong>perfil p&#250;blico de juego</strong> (apodo, avatar, r&#233;cords), un identificador an&#243;nimo generado por Firebase y datos t&#233;cnicos, como tu direcci&#243;n IP y el identificador de publicidad, que tratan servicios de terceros como Google. &#191;Quieres borrar tus datos? Ve a la secci&#243;n <a href="#eliminar-datos">Conservaci&#243;n y eliminaci&#243;n de datos</a>.</p>
     </div>
 
     <h2>1. Qui&#233;nes somos y a qu&#233; aplica esta pol&#237;tica</h2>
-    <p>El responsable del tratamiento es <strong>Chanchiwawi Studios</strong>. Puedes escribirnos a <a target="_blank" rel="noopener" href="mailto:chanchibussines@gmail.com">chanchibussines@gmail.com</a>. Esta pol&#237;tica se aplica a la aplicaci&#243;n de Android indicada arriba. Al usar el juego aceptas lo descrito aqu&#237;.</p>
+    <p>El responsable del tratamiento es <strong>Chanchiwawis Games</strong>. Puedes escribirnos a <a target="_blank" rel="noopener" href="mailto:chanchibussines@gmail.com">chanchibussines@gmail.com</a>. Esta pol&#237;tica se aplica a la aplicaci&#243;n de Android indicada arriba. Al usar el juego aceptas lo descrito aqu&#237;.</p>
 
     <h2>2. Resumen de los datos</h2>
     <div class="scroll">
@@ -146,15 +147,12 @@
 
     <h3>3.3 Amigos, solicitudes e invitaciones</h3>
     <p>Puedes agregar amigos. Un amigo sirve solo para ver sus estad&#237;sticas (las de su perfil p&#250;blico) e invitarlo directamente a una sala. <strong>No hay chat directo ni mensajes privados</strong>; el chat existe &#250;nicamente dentro de la sala de una partida.</p>
-    <p>Cuando env&#237;as una solicitud de amistad o una invitaci&#243;n, se guarda en una bandeja asociada al destinatario en Firestore: tu apodo con c&#243;digo, tu identificador an&#243;nimo, tu avatar, la fecha y, en las invitaciones, el c&#243;digo y el modo de la sala. Las reglas de la base de datos limitan la lectura de esa bandeja al destinatario.<!-- VERIFICAR: regla de lectura de inbox --> Las invitaciones caducan a los 10 minutos y las solicitudes a los 7 d&#237;as, y la aplicaci&#243;n las descarta al procesarlas.</p>
+    <p>Cuando env&#237;as una solicitud de amistad o una invitaci&#243;n, se guarda en una bandeja asociada al destinatario en Firestore: tu apodo con c&#243;digo, tu identificador an&#243;nimo, tu avatar, la fecha y, en las invitaciones, el c&#243;digo y el modo de la sala. Las reglas de la base de datos limitan la lectura de esa bandeja al destinatario.Las invitaciones caducan a los 10 minutos y las solicitudes a los 7 d&#237;as, y la aplicaci&#243;n las descarta al procesarlas.</p>
 
     <h3>3.4 Multijugador: salas en l&#237;nea y salas locales</h3>
     <p><strong>Sala en l&#237;nea.</strong> Mientras tu sala espera jugadores, se publica en un registro de sala en Firestore, legible por otros jugadores: el c&#243;digo de la sala, tu apodo, el modo de juego, si la sala es p&#250;blica, tus trofeos, avatar y marco, una marca de tiempo y los datos t&#233;cnicos de conexi&#243;n WebRTC (una oferta y candidatos ICE), que <strong>incluyen direcciones IP</strong>, tanto la p&#250;blica como las de tu red local. Las salas p&#250;blicas aparecen en una lista que ven otros jugadores. El jugador que se une escribe su respuesta, con sus propios datos de conexi&#243;n e IP, en ese mismo registro. Cuando la conexi&#243;n se establece, el juego borra esos datos de conexi&#243;n y marca la sala como en partida. Si la aplicaci&#243;n se cierra de forma inesperada, estos datos pueden quedar en ese registro hasta que se reemplacen o hasta que pidas eliminarlos; los dem&#225;s jugadores ignoran las salas con m&#225;s de 10 minutos sin actividad.</p>
-    <!-- VERIFICAR: limpieza de los datos de conexion en la coleccion rooms -->
     <p>Para atravesar redes y cortafuegos usamos el servidor STUN de Google (<code>stun.l.google.com</code>), que recibe la direcci&#243;n IP de tu dispositivo para descubrir tu direcci&#243;n p&#250;blica. Una vez conectados, los jugadores se comunican directamente entre s&#237; por WebRTC, con cifrado. Al ser una conexi&#243;n directa, <strong>el otro jugador puede llegar a conocer tu direcci&#243;n IP</strong>.</p>
-    <!-- INICIO-OPCIONAL-IPIFY (borra este bloque completo si el juego deja de usar api.ipify.org) -->
     <p>En casos excepcionales en que WebRTC no pueda iniciarse en tu dispositivo, el juego puede intentar una conexi&#243;n directa abriendo un puerto con UPnP. En ese caso consulta tu IP p&#250;blica al servicio api.ipify.org, que recibe tu direcci&#243;n IP, y la publica en la sala.</p>
-    <!-- FIN-OPCIONAL-IPIFY -->
     <p><strong>Sala local (Wi-Fi).</strong> No usa internet ni nuestros servidores. Tu dispositivo anuncia la sala en tu red local (apodo, datos de la sala y direcci&#243;n IP local) y los jugadores se conectan directamente. Esa comunicaci&#243;n local no est&#225; cifrada: &#250;sala en redes de confianza.</p>
 
     <h3>3.5 Chat, filtro autom&#225;tico, bloqueo y reportes</h3>
@@ -189,10 +187,8 @@
           <tr><td><strong>Google Play Games Services</strong></td><td>Inicio de sesi&#243;n, guardado en la nube, clasificaciones y logros</td><td><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacidad de Google</a></td></tr>
           <tr><td><strong>Google AdMob</strong></td><td>Anuncios recompensados e intersticiales</td><td><a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Tecnolog&#237;as de anuncios de Google</a></td></tr>
           <tr><td><strong>Google Play Billing</strong></td><td>Compras dentro de la aplicaci&#243;n</td><td><a href="https://play.google.com/about/play-terms/" target="_blank" rel="noopener">T&#233;rminos de Google Play</a></td></tr>
-          <!-- INICIO-OPCIONAL-IPIFY -->
           <tr><td><strong>ipify (api.ipify.org)</strong></td><td>Solo en el caso excepcional descrito en la secci&#243;n 3.4: consultar tu IP p&#250;blica</td><td><a href="https://www.ipify.org" target="_blank" rel="noopener">ipify.org</a></td></tr>
-          <!-- FIN-OPCIONAL-IPIFY -->
-        </tbody>
+          </tbody>
       </table>
     </div>
     <p>No vendemos tus datos personales.</p>
@@ -221,19 +217,19 @@
 
     <h2>9. Cambios y contacto</h2>
     <p>Si actualizamos esta pol&#237;tica, publicaremos la nueva versi&#243;n en esta misma direcci&#243;n con la fecha revisada. Para consultas sobre privacidad o eliminaci&#243;n de datos:</p>
-    <p><strong>Chanchiwawi Studios</strong><br><a target="_blank" rel="noopener" href="mailto:chanchibussines@gmail.com">chanchibussines@gmail.com</a></p>
+    <p><strong>Chanchiwawis Games</strong><br><a target="_blank" rel="noopener" href="mailto:chanchibussines@gmail.com">chanchibussines@gmail.com</a></p>
   </main>
 
   <!-- ===================== ENGLISH ===================== -->
   <main id="pane-en" class="lang-pane" lang="en" role="tabpanel" aria-labelledby="btn-en">
 
     <div class="intro">
-      <p>This policy explains what data the Android app <strong>The Last Tower: Horde Defense</strong>, by <strong>Chanchiwawi Studios</strong>, processes, why, who it is shared with, and how you can ask us to delete it.</p>
+      <p>This policy explains what data the Android app <strong>The Last Tower: Horde Defense</strong>, by <strong>Chanchiwawis Games</strong>, processes, why, who it is shared with, and how you can ask us to delete it.</p>
       <p><strong>In short:</strong> we do not ask for your real name, email, phone number, location, contacts, camera or microphone. There is a <strong>public game profile</strong> (nickname, avatar, records), an anonymous identifier generated by Firebase, and technical data such as your IP address and advertising ID that third-party services like Google process. Want to delete your data? Go to <a href="#delete-data">Data retention and deletion</a>.</p>
     </div>
 
     <h2>1. Who we are and what this policy covers</h2>
-    <p>The data controller is <strong>Chanchiwawi Studios</strong>. You can reach us at <a target="_blank" rel="noopener" href="mailto:chanchibussines@gmail.com">chanchibussines@gmail.com</a>. This policy applies to the Android app named above. By using the game you accept what is described here.</p>
+    <p>The data controller is <strong>Chanchiwawis Games</strong>. You can reach us at <a target="_blank" rel="noopener" href="mailto:chanchibussines@gmail.com">chanchibussines@gmail.com</a>. This policy applies to the Android app named above. By using the game you accept what is described here.</p>
 
     <h2>2. Data at a glance</h2>
     <div class="scroll">
@@ -268,15 +264,12 @@
 
     <h3>3.3 Friends, requests and invitations</h3>
     <p>You can add friends. A friend only lets you see their stats (from their public profile) and invite them directly to a room. <strong>There is no direct chat or private messaging</strong>; chat exists only inside a match room.</p>
-    <p>When you send a friend request or an invitation, it is stored in an inbox associated with the recipient in Firestore: your nickname with tag, your anonymous identifier, your avatar, the date and, for invitations, the room code and mode. The database rules limit reading that inbox to the recipient.<!-- VERIFICAR: regla de lectura de inbox --> Invitations expire after 10 minutes and requests after 7 days, and the app discards them when it processes them.</p>
+    <p>When you send a friend request or an invitation, it is stored in an inbox associated with the recipient in Firestore: your nickname with tag, your anonymous identifier, your avatar, the date and, for invitations, the room code and mode. The database rules limit reading that inbox to the recipient.Invitations expire after 10 minutes and requests after 7 days, and the app discards them when it processes them.</p>
 
     <h3>3.4 Multiplayer: online rooms and local rooms</h3>
     <p><strong>Online room.</strong> While your room waits for players, the following is published in a room record in Firestore, readable by other players: the room code, your nickname, the game mode, whether the room is public, your trophies, avatar and frame, a timestamp, and WebRTC connection data (an offer and ICE candidates) that <strong>includes IP addresses</strong>, both your public one and those of your local network. Public rooms appear in a list that other players see. The player who joins writes their answer, with their own connection data and IP addresses, in that same record. Once the connection is established, the game deletes that connection data and marks the room as in a match. If the app closes unexpectedly, this data may remain in that record until it is replaced or until you ask for it to be deleted; other players ignore rooms with more than 10 minutes of inactivity.</p>
-    <!-- VERIFICAR: limpieza de los datos de conexion en la coleccion rooms -->
     <p>To get through networks and firewalls we use Google&rsquo;s STUN server (<code>stun.l.google.com</code>), which receives your device&rsquo;s IP address to discover your public address. Once connected, players communicate directly with each other over WebRTC, with encryption. Because it is a direct connection, <strong>the other player may be able to learn your IP address</strong>.</p>
-    <!-- INICIO-OPCIONAL-IPIFY (delete this whole block if the game stops using api.ipify.org) -->
     <p>In exceptional cases where WebRTC cannot start on your device, the game may try a direct connection by opening a port with UPnP. In that case it looks up your public IP with the api.ipify.org service, which receives your IP address, and publishes it in the room.</p>
-    <!-- FIN-OPCIONAL-IPIFY -->
     <p><strong>Local room (Wi-Fi).</strong> It uses neither the internet nor our servers. Your device announces the room on your local network (nickname, room details and local IP address) and players connect directly. This local communication is not encrypted: use it on networks you trust.</p>
 
     <h3>3.5 Chat, automatic filter, blocking and reports</h3>
@@ -311,10 +304,8 @@
           <tr><td><strong>Google Play Games Services</strong></td><td>Sign-in, cloud save, leaderboards and achievements</td><td><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a></td></tr>
           <tr><td><strong>Google AdMob</strong></td><td>Rewarded and interstitial ads</td><td><a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google advertising technologies</a></td></tr>
           <tr><td><strong>Google Play Billing</strong></td><td>In-app purchases</td><td><a href="https://play.google.com/about/play-terms/" target="_blank" rel="noopener">Google Play Terms</a></td></tr>
-          <!-- INICIO-OPCIONAL-IPIFY -->
           <tr><td><strong>ipify (api.ipify.org)</strong></td><td>Only in the exceptional case described in section 3.4: looking up your public IP</td><td><a href="https://www.ipify.org" target="_blank" rel="noopener">ipify.org</a></td></tr>
-          <!-- FIN-OPCIONAL-IPIFY -->
-        </tbody>
+          </tbody>
       </table>
     </div>
     <p>We do not sell your personal data.</p>
@@ -343,10 +334,10 @@
 
     <h2>9. Changes and contact</h2>
     <p>If we update this policy, we will publish the new version at this same address with the revised date. For privacy questions or data deletion requests:</p>
-    <p><strong>Chanchiwawi Studios</strong><br><a target="_blank" rel="noopener" href="mailto:chanchibussines@gmail.com">chanchibussines@gmail.com</a></p>
+    <p><strong>Chanchiwawis Games</strong><br><a target="_blank" rel="noopener" href="mailto:chanchibussines@gmail.com">chanchibussines@gmail.com</a></p>
   </main>
 
-  <footer>&copy; 2026 Chanchiwawi Studios &middot; The Last Tower: Horde Defense</footer>
+  <footer>&copy; 2026 Chanchiwawis Games &middot; The Last Tower: Horde Defense</footer>
 
 </div>
 
