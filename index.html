@@ -788,6 +788,16 @@
             </div>
           </div>
 
+          <div class="game-gallery" style="margin-bottom: 24px;">
+            <div class="gallery-header-row">
+              <div class="gallery-label" data-i18n="trailer_title">Tráiler Oficial</div>
+              <div class="gallery-hint" data-i18n="trailer_hint">1080p · Con música original del juego</div>
+            </div>
+            <video id="tlt-trailer" controls playsinline preload="metadata" poster="promo_01_es_full.jpg" style="width:100%; border-radius:8px; border:1px solid var(--surface-border-light); background:#000; display:block;">
+              <source id="tlt-trailer-src" src="trailer_es.mp4" type="video/mp4">
+            </video>
+          </div>
+
           <div class="game-gallery">
             <div class="gallery-header-row">
               <div class="gallery-label" data-i18n="gallery_title">Material Oficial & Galería Interactiva</div>
@@ -877,7 +887,7 @@
           <h4 id="lightbox-title">Título</h4>
           <p id="lightbox-desc">Descripción</p>
         </div>
-        <div class="lightbox-counter" id="lightbox-counter">1 / 9</div>
+        <div class="lightbox-counter" id="lightbox-counter">1 / 7</div>
       </div>
     </div>
   </div>
@@ -888,64 +898,50 @@
         id: "promo_01",
         title_es: "Defiende la Torre",
         title_en: "Defend the Tower",
-        desc_es: "Combate en tiempo real contra hordas masivas de enemigos cósmicos.",
-        desc_en: "Real-time combat defending the central tower against massive alien hordes."
+        desc_es: "Combate frenético en tiempo real contra hordas masivas mientras proteges el Bastión.",
+        desc_en: "Fast-paced real-time combat against massive hordes while defending the Bastion."
       },
       {
         id: "promo_02",
-        title_es: "Titanes Colosales",
-        title_en: "Colossal Titans",
-        desc_es: "Enfrentamientos tácticos contra jefes titánicos y criaturas del Vacío.",
-        desc_en: "Tactical boss battles against colossal Void titans and elite champions."
+        title_es: "De 0 a +100 Mejoras",
+        title_en: "0 to 100+ Upgrades",
+        desc_es: "Empieza vulnerable y transforma tu build en una máquina imparable de sinergias y explosiones.",
+        desc_en: "Start vulnerable and evolve your build into an unstoppable storm of synergies."
       },
       {
         id: "promo_03",
         title_es: "Plantel de Héroes",
         title_en: "Hero Roster",
-        desc_es: "Diversos comandantes con habilidades únicas, builds y pasivas distintas.",
-        desc_en: "Unique commanders with dedicated passives, combat styles, and synergies."
+        desc_es: "Más de 25 campeones con armas, habilidades únicas, pasivas y estilos de combate propios.",
+        desc_en: "25+ champions featuring unique weapons, active skills, passives, and playstyles."
       },
       {
         id: "promo_04",
-        title_es: "Mejoras y Sinergias",
-        title_en: "Upgrades & Synergies",
-        desc_es: "Más de 400 mejoras para crear combinaciones y poderes devastadores.",
-        desc_en: "Over 400 upgrades to create devastating synergies and game-breaking builds."
+        title_es: "Batallas contra Titanes",
+        title_en: "Colossal Boss Battles",
+        desc_es: "Enfréntate al Crono Destructor y a 40 jefes titánicos en arenas llenas de acción.",
+        desc_en: "Face the Chrono Destroyer and 40 colossal bosses across intense arenas."
       },
       {
         id: "promo_05",
-        title_es: "Biomas Diversos",
-        title_en: "Diverse Biomes",
-        desc_es: "Arenas hostiles con clima extremo, peligros ambientales y desafíos únicos.",
-        desc_en: "Hostile battlefields featuring extreme weather, hazards, and unique challenges."
+        title_es: "Expediciones y Maestría",
+        title_en: "Expeditions & Mastery",
+        desc_es: "Explora 4 territorios ilustrados, reúne materiales y sube la maestría de tus 28 héroes.",
+        desc_en: "Explore 4 illustrated territories, gather materials, and master all 28 heroes."
       },
       {
         id: "promo_06",
-        title_es: "Modos de Juego",
-        title_en: "Game Modes",
-        desc_es: "Múltiples desafíos: Modo Clásico, Espejo Diario, Grietas y Contrarreloj.",
-        desc_en: "Multiple challenges: Classic Mode, Daily Mirror, Rifts, and Time Trials."
+        title_es: "Biomas Diversos",
+        title_en: "Diverse Biomes",
+        desc_es: "Combate en 6 biomas únicos con climas dinámicos, mecánicas y enemigos exclusivos.",
+        desc_en: "Battle across 6 unique biomes with dynamic weather, hazards, and exclusive foes."
       },
       {
         id: "promo_07",
-        title_es: "Árbol Celestial",
-        title_en: "Celestial Skill Tree",
-        desc_es: "Progresión permanente a través de 76 nodos cósmicos interconectados.",
-        desc_en: "Permanent progression through 76 interconnected cosmic constellation nodes."
-      },
-      {
-        id: "promo_08",
-        title_es: "Forja del Bastión",
-        title_en: "Bastion Forge",
-        desc_es: "Evolución de armamento, torretas satelitales y blindaje reforzado.",
-        desc_en: "Arsenal evolution, satellite defenses, and reinforced bastion plating."
-      },
-      {
-        id: "promo_09",
-        title_es: "Tesoros Místicos",
-        title_en: "Mystic Treasures",
-        desc_es: "Cofres diarios, cartas de recompensas, fichas de prueba y esquirlas del vacío.",
-        desc_en: "Daily mystic chests, reward cards, hero trials, and void shards."
+        title_es: "The Last Tower: Horde Defense",
+        title_en: "The Last Tower: Horde Defense",
+        desc_es: "Arte oficial de la ficha en Google Play Store.",
+        desc_en: "Official feature banner on Google Play Store."
       }
     ];
 
@@ -1061,6 +1057,8 @@
         btn_youtube: "YouTube",
         gallery_title: "Material Oficial & Galería Interactiva",
         gallery_hint: "Haz clic en cualquier imagen para ampliar",
+        trailer_title: "Tráiler Oficial",
+        trailer_hint: "1080p · Con música original del juego",
         transmuter_tag: "METROIDVANIA 3D",
         transmuter_status: "En Desarrollo",
         transmuter_desc: "Una odisea 3D jugable tanto en tercera como en primera persona, ambientada en un universo de fantasía oscura y terror cósmico medieval. El Gran Castillo de los Sellos fue erigido como un ancla sobre una singularidad dimensional devoradora de reinos. Explora catacumbas anegadas, torres vertiginosas y cumbres heladas, dominando la alquimia y desentrañando el misterio del Gran Reloj y la hora inexistente.",
@@ -1088,6 +1086,8 @@
         btn_youtube: "YouTube",
         gallery_title: "Official Artwork & Interactive Gallery",
         gallery_hint: "Click any image to enlarge",
+        trailer_title: "Official Trailer",
+        trailer_hint: "1080p · With original game OST",
         transmuter_tag: "3D METROIDVANIA",
         transmuter_status: "In Development",
         transmuter_desc: "A 3D odyssey playable in both third and first-person perspectives, set in a world of dark fantasy and medieval cosmic horror. The Great Castle of Sigils was forged as an anchor over a realm-devouring singularity. Explore flooded catacombs, vertiginous gothic towers, and frozen peaks, mastering alchemy and unraveling the mystery of the Great Clock and the non-existent hour.",
@@ -1117,6 +1117,18 @@
       localStorage.setItem('preferred_lang', lang);
       document.documentElement.lang = lang;
       renderGalleryGrid();
+      const tr = document.getElementById('tlt-trailer');
+      const trSrc = document.getElementById('tlt-trailer-src');
+      if (tr && trSrc) {
+        const nextSrc = lang === 'en' ? 'trailer_en.mp4' : 'trailer_es.mp4';
+        const nextPoster = lang === 'en' ? 'promo_01_en_full.jpg' : 'promo_01_es_full.jpg';
+        if (trSrc.getAttribute('src') !== nextSrc) {
+          tr.pause();
+          trSrc.setAttribute('src', nextSrc);
+          tr.setAttribute('poster', nextPoster);
+          tr.load();
+        }
+      }
       const modal = document.getElementById('lightbox-modal');
       if (modal && modal.classList.contains('active')) {
         updateLightboxContent();
