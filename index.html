@@ -4,20 +4,31 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Chanchiwawis Games</title>
-  <meta name="description" content="Sitio oficial de Chanchiwawis Games. Desarrollador independiente de The Last Tower y The Transmuter.">
+  <meta name="description" content="Sitio oficial de Chanchiwawis Games. Estudio independiente creador de The Last Tower: Horde Defense y The Transmuter.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Chanchiwawis Games">
+  <meta property="og:description" content="Estudio independiente creador de The Last Tower: Horde Defense y The Transmuter.">
+  <meta property="og:image" content="https://chanchiwawisgames.github.io/hero_panoramic.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@ChanchiwawisDev">
+  <meta name="twitter:title" content="Chanchiwawis Games">
+  <meta name="twitter:description" content="Independent games studio behind The Last Tower: Horde Defense and The Transmuter.">
+  <meta name="twitter:image" content="https://chanchiwawisgames.github.io/hero_panoramic.jpg">
   <link rel="icon" type="image/png" href="clean_circle_emblem.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0b0f19;
-      --bg-header: #080c14;
-      --surface: #111827;
-      --surface-border: #1e283d;
-      --surface-border-light: #28354f;
-      --text: #e2e8f0;
-      --text-muted: #8e9bb0;
+      --bg: #090d16;
+      --bg-header: #070a12;
+      --surface: #0f1624;
+      --surface-elevated: #141d30;
+      --surface-border: #1e293f;
+      --surface-border-light: #2b3a57;
+      --text: #e6edf7;
+      --text-muted: #93a1b8;
+      --text-dim: #64748b;
       --gold: #f59e0b;
       --gold-hover: #fbbf24;
       --cyan: #38bdf8;
@@ -29,6 +40,10 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       background-color: var(--bg);
       background-image: url('bg_pattern.png');
@@ -36,6 +51,7 @@
       color: var(--text);
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
 
     a {
@@ -44,15 +60,15 @@
     }
 
     .container {
-      max-width: 1060px;
+      max-width: 1080px;
       margin: 0 auto;
       padding: 0 24px;
     }
 
-    /* HEADER */
     header {
-      background: rgba(8, 12, 20, 0.95);
-      backdrop-filter: blur(8px);
+      background: rgba(7, 10, 18, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--surface-border);
       position: sticky;
       top: 0;
@@ -64,43 +80,45 @@
       align-items: center;
       justify-content: space-between;
       height: 64px;
+      gap: 16px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 11px;
+      flex-shrink: 0;
     }
 
     .brand img {
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
-      border: 1px solid var(--gold);
+      border: 1px solid rgba(245, 158, 11, 0.75);
     }
 
     .brand-name {
       font-family: 'Cinzel Decorative', serif;
-      font-size: 1.05rem;
+      font-size: 1rem;
       font-weight: 700;
       color: #fff;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
     }
 
     .nav-right {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 22px;
     }
 
     nav ul {
       display: flex;
-      gap: 24px;
+      gap: 22px;
       list-style: none;
     }
 
     nav a {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: var(--text-muted);
       font-weight: 500;
       transition: color 0.15s;
@@ -110,11 +128,10 @@
       color: #fff;
     }
 
-    /* LANG SWITCHER */
     .lang-switcher {
       display: flex;
       align-items: center;
-      background: #151d2f;
+      background: #131b2c;
       border: 1px solid var(--surface-border);
       border-radius: 6px;
       padding: 2px;
@@ -125,99 +142,182 @@
       background: transparent;
       border: none;
       color: var(--text-muted);
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
       padding: 4px 8px;
       border-radius: 4px;
       cursor: pointer;
-      transition: all 0.15s;
+      transition: background 0.15s, color 0.15s;
     }
 
     .lang-btn.active {
       background: var(--gold);
-      color: #000;
+      color: #090d16;
     }
 
-    /* HERO FULL-WIDTH */
-    .hero-wrapper {
-      width: 100%;
+    .hero {
       position: relative;
-      background-color: var(--bg);
+      width: 100%;
+      min-height: 440px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       overflow: hidden;
       border-bottom: 1px solid var(--surface-border);
+      background-color: var(--bg);
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      opacity: 0.82;
+      transform: scale(1.01);
+    }
+
+    .hero-shade {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to bottom, rgba(9, 13, 22, 0.55) 0%, rgba(9, 13, 22, 0.35) 38%, rgba(9, 13, 22, 0.96) 100%),
+        radial-gradient(ellipse 68% 72% at 50% 48%, rgba(9, 13, 22, 0.32) 0%, rgba(9, 13, 22, 0.85) 100%);
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 58px 24px 52px;
+      max-width: 720px;
       display: flex;
       flex-direction: column;
       align-items: center;
     }
 
-    .hero-banner-img {
-      width: 100%;
-      max-height: 520px;
-      object-fit: cover;
-      object-position: center bottom;
-      display: block;
+    .hero-emblem {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      box-shadow: 0 0 32px rgba(245, 158, 11, 0.28), 0 8px 24px rgba(0, 0, 0, 0.65);
+      margin-bottom: 20px;
     }
 
-    .hero-caption {
-      position: absolute;
-      bottom: 16px;
-      width: 100%;
-      text-align: center;
-      padding: 0 20px;
-      pointer-events: none;
+    .hero-title {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(1.9rem, 4.4vw, 3.05rem);
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 0.05em;
+      line-height: 1.15;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.85);
     }
 
-    .hero-caption p {
-      font-size: 0.95rem;
-      color: var(--text-muted);
-      max-width: 650px;
-      margin: 0 auto;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
-      font-weight: 500;
+    .hero-rule {
+      width: 96px;
+      height: 2px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      margin: 16px 0;
     }
 
-    /* SECTIONS */
+    .hero-sub {
+      font-size: 1.02rem;
+      color: #cbd5e1;
+      max-width: 520px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+      margin-bottom: 26px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
     section {
-      padding: 56px 0;
+      padding: 60px 0;
       border-bottom: 1px solid var(--surface-border);
+      scroll-margin-top: 64px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
     }
 
     .section-title {
-      font-size: 1.3rem;
+      font-size: 1.32rem;
       font-weight: 700;
       color: #fff;
-      margin-bottom: 28px;
       display: flex;
       align-items: center;
       gap: 10px;
+      letter-spacing: -0.01em;
     }
 
     .section-title::before {
       content: "";
       width: 4px;
-      height: 18px;
+      height: 19px;
       background: var(--gold);
       border-radius: 2px;
     }
 
-    /* GAMES */
+    .section-note {
+      font-size: 0.86rem;
+      color: var(--text-dim);
+    }
+
+    .about-box {
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-radius: 10px;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 108px 1fr;
+      gap: 28px;
+      align-items: center;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.28);
+    }
+
+    .about-avatar {
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      object-fit: cover;
+    }
+
+    .about-text p {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+    }
+
     .games-list {
       display: flex;
       flex-direction: column;
-      gap: 36px;
+      gap: 32px;
     }
 
     .game-box {
       background: var(--surface);
       border: 1px solid var(--surface-border);
-      border-radius: 8px;
+      border-radius: 10px;
       padding: 28px;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
     }
 
     .game-top-row {
       display: grid;
-      grid-template-columns: 120px 1fr;
+      grid-template-columns: 140px 1fr;
       gap: 24px;
       align-items: start;
       margin-bottom: 20px;
@@ -226,18 +326,18 @@
     .game-thumb {
       width: 140px;
       height: 140px;
-      border-radius: 12px;
-      border: 1px solid var(--surface-border);
+      border-radius: 14px;
+      border: 1px solid var(--surface-border-light);
       object-fit: cover;
       flex-shrink: 0;
       cursor: pointer;
-      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
     }
 
     .game-thumb:hover {
-      transform: scale(1.05);
+      transform: translateY(-2px) scale(1.03);
       border-color: var(--gold);
-      box-shadow: 0 8px 24px rgba(245, 158, 11, 0.35);
+      box-shadow: 0 10px 26px rgba(245, 158, 11, 0.24);
     }
 
     .game-header {
@@ -257,19 +357,19 @@
     }
 
     .game-name {
-      font-size: 1.25rem;
+      font-size: 1.28rem;
       font-weight: 700;
       color: #fff;
     }
 
     .tag-3d {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
       padding: 2px 8px;
       border-radius: 4px;
-      background: rgba(168, 85, 247, 0.18);
+      background: rgba(168, 85, 247, 0.16);
       color: #c084fc;
-      border: 1px solid rgba(192, 132, 252, 0.4);
+      border: 1px solid rgba(192, 132, 252, 0.35);
       letter-spacing: 0.05em;
     }
 
@@ -278,15 +378,15 @@
       font-weight: 600;
       padding: 3px 10px;
       border-radius: 4px;
-      background: rgba(34, 197, 94, 0.15);
+      background: rgba(34, 197, 94, 0.14);
       color: #4ade80;
-      border: 1px solid rgba(74, 222, 128, 0.3);
+      border: 1px solid rgba(74, 222, 128, 0.28);
     }
 
     .status-tag.wip {
-      background: rgba(56, 189, 248, 0.15);
+      background: rgba(56, 189, 248, 0.14);
       color: #38bdf8;
-      border-color: rgba(56, 189, 248, 0.3);
+      border-color: rgba(56, 189, 248, 0.28);
     }
 
     .game-info p {
@@ -296,18 +396,18 @@
     }
 
     .game-story {
-      background: #090d16;
+      background: #0a0f1a;
       border-left: 3px solid var(--gold);
       padding: 12px 16px;
-      font-size: 0.9rem;
+      font-size: 0.89rem;
       color: #cbd5e1;
-      border-radius: 0 4px 4px 0;
+      border-radius: 0 6px 6px 0;
       margin-bottom: 18px;
     }
 
     .game-links {
       display: flex;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
@@ -319,30 +419,39 @@
       font-weight: 600;
       padding: 9px 18px;
       border-radius: 6px;
-      transition: all 0.15s;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.15s;
+    }
+
+    .btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
     }
 
     .btn-gold {
       background: var(--gold);
-      color: #0b0f19;
+      color: #090d16;
     }
 
     .btn-gold:hover {
       background: var(--gold-hover);
+      transform: translateY(-1px);
     }
 
     .btn-outline {
-      background: transparent;
-      border: 1px solid var(--surface-border-light);
+      background: rgba(15, 22, 36, 0.6);
+      border-color: var(--surface-border-light);
       color: var(--text);
     }
 
     .btn-outline:hover {
-      border-color: #fff;
+      border-color: #cbd5e1;
       color: #fff;
+      background: var(--surface-elevated);
     }
 
-    /* PROMOTIONAL SCREENSHOTS GALLERY (INTERACTIVE BILINGUAL LIGHTBOX) */
     .game-gallery {
       margin-top: 26px;
       padding-top: 22px;
@@ -359,16 +468,24 @@
     }
 
     .gallery-label {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       color: var(--text-muted);
     }
 
     .gallery-hint {
       font-size: 0.78rem;
-      color: #64748b;
+      color: var(--text-dim);
+    }
+
+    .trailer-frame {
+      width: 100%;
+      border-radius: 8px;
+      border: 1px solid var(--surface-border-light);
+      background: #000;
+      display: block;
     }
 
     .gallery-grid {
@@ -378,7 +495,7 @@
     }
 
     .gallery-item {
-      border-radius: 6px;
+      border-radius: 7px;
       overflow: hidden;
       border: 1px solid var(--surface-border);
       background: #000;
@@ -388,21 +505,21 @@
     }
 
     .gallery-item:hover {
-      transform: translateY(-3px);
+      transform: translateY(-2px);
       border-color: var(--gold);
-      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.15);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
     }
 
     .gallery-item img {
       width: 100%;
-      height: 150px;
+      height: 152px;
       object-fit: cover;
       display: block;
       transition: opacity 0.2s;
     }
 
     .gallery-item:hover img {
-      opacity: 0.9;
+      opacity: 0.92;
     }
 
     .gallery-item-overlay {
@@ -410,18 +527,196 @@
       bottom: 0;
       left: 0;
       right: 0;
-      background: linear-gradient(to top, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.4) 65%, transparent 100%);
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.45) 65%, transparent 100%);
       padding: 8px 10px;
       font-size: 0.8rem;
       font-weight: 600;
-      color: #e2e8f0;
+      color: #e6edf7;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
       pointer-events: none;
     }
 
-    /* LIGHTBOX MODAL */
+    /* SOCIALS */
+    .socials-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+    }
+
+    .social-card {
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-radius: 10px;
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+      transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+    }
+
+    .social-card:hover {
+      transform: translateY(-2px);
+      background: var(--surface-elevated);
+      border-color: var(--accent, var(--gold));
+    }
+
+    .social-icon-wrap {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      background: #0a0f1a;
+      border: 1px solid var(--surface-border-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #e6edf7;
+      transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .social-card:hover .social-icon-wrap {
+      color: var(--accent, #fff);
+      border-color: var(--accent, var(--gold));
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .social-icon-wrap svg {
+      width: 20px;
+      height: 20px;
+      display: block;
+    }
+
+    .social-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      width: 100%;
+    }
+
+    .social-name {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .social-handle {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .social-card.yt { --accent: #ff0000; }
+    .social-card.tt { --accent: #fe2c55; }
+    .social-card.ig { --accent: #e1306c; }
+    .social-card.x  { --accent: #f8fafc; }
+    .social-card.dc { --accent: #5865f2; }
+
+    /* CONTACT */
+    .contact-bar {
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-radius: 10px;
+      padding: 24px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .contact-bar-info h4 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .contact-bar-info p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .contact-bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .contact-email-link {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--gold);
+      padding: 8px 14px;
+      background: #0a0f1a;
+      border: 1px solid var(--surface-border-light);
+      border-radius: 6px;
+    }
+
+    .contact-email-link:hover {
+      border-color: var(--gold);
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 32px 0;
+      background: var(--bg-header);
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .footer-socials {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-socials a {
+      color: var(--text-dim);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.15s;
+    }
+
+    .footer-socials a:hover {
+      color: #fff;
+    }
+
+    .footer-socials svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-links a:hover {
+      color: #fff;
+    }
+
+    /* LIGHTBOX */
     .lightbox-modal {
       position: fixed;
       top: 0;
@@ -535,13 +830,8 @@
       border-color: var(--gold);
     }
 
-    .lightbox-btn-prev {
-      left: -64px;
-    }
-
-    .lightbox-btn-next {
-      right: -64px;
-    }
+    .lightbox-btn-prev { left: -64px; }
+    .lightbox-btn-next { right: -64px; }
 
     .lightbox-close {
       position: absolute;
@@ -557,138 +847,26 @@
       transition: color 0.15s;
     }
 
-    .lightbox-close:hover {
-      color: #fff;
-    }
+    .lightbox-close:hover { color: #fff; }
 
-    /* ABOUT ME & CHANCHIWAWIS GAMES */
-    .about-box {
-      background: var(--surface);
-      border: 1px solid var(--surface-border);
-      border-radius: 8px;
-      padding: 28px;
-      display: grid;
-      grid-template-columns: 110px 1fr;
-      gap: 28px;
-      align-items: start;
-    }
-
-    .about-avatar {
-      width: 110px;
-      height: 110px;
-      border-radius: 50%;
-      border: 2px solid var(--gold);
-      object-fit: cover;
-    }
-
-    .about-text h3 {
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: #fff;
-      margin-bottom: 8px;
-    }
-
-    .about-text p {
-      font-size: 0.94rem;
-      color: var(--text-muted);
-      margin-bottom: 12px;
-    }
-
-    .about-divider {
-      height: 1px;
-      background: var(--surface-border);
-      margin: 16px 0;
-    }
-
-    .about-studio-title {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--gold);
-      margin-bottom: 6px;
-    }
-
-    /* CONTACT COLUMNS (Style inspired by Re-Logic) */
-    .contact-columns {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
-
-    .contact-col {
-      background: var(--surface);
-      border: 1px solid var(--surface-border);
-      border-radius: 8px;
-      padding: 24px;
-    }
-
-    .contact-col h4 {
-      font-size: 1rem;
-      font-weight: 700;
-      color: #fff;
-      margin-bottom: 8px;
-    }
-
-    .contact-col p {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      margin-bottom: 14px;
-    }
-
-    .contact-col a {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--gold);
-      word-break: break-all;
-    }
-
-    .contact-col a:hover {
-      text-decoration: underline;
-    }
-
-    /* FOOTER */
-    footer {
-      padding: 36px 0;
-      background: var(--bg-header);
-      text-align: center;
-      font-size: 0.84rem;
-      color: var(--text-muted);
-      border-top: 1px solid var(--surface-border);
-    }
-
-    .footer-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-
-    .footer-links a {
-      color: var(--text-muted);
-      margin-left: 20px;
-    }
-
-    .footer-links a:hover {
-      color: #fff;
-    }
-
-    @media (max-width: 900px) {
-      .lightbox-btn-prev {
-        left: 10px;
+    @media (max-width: 960px) {
+      .socials-grid {
+        grid-template-columns: repeat(3, 1fr);
       }
-      .lightbox-btn-next {
-        right: 10px;
-      }
-      .lightbox-close {
-        top: -40px;
-        right: 10px;
-      }
+      .lightbox-btn-prev { left: 10px; }
+      .lightbox-btn-next { right: 10px; }
+      .lightbox-close { top: -40px; right: 10px; }
     }
 
     @media (max-width: 768px) {
+      .hero {
+        min-height: 360px;
+      }
+      .hero-inner {
+        padding: 44px 20px 38px;
+      }
       .game-top-row, .about-box {
         grid-template-columns: 1fr;
-        text-align: left;
       }
       .game-thumb, .about-avatar {
         margin: 0 auto;
@@ -696,8 +874,8 @@
       .gallery-grid {
         grid-template-columns: 1fr;
       }
-      .contact-columns {
-        grid-template-columns: 1fr;
+      .socials-grid {
+        grid-template-columns: repeat(2, 1fr);
       }
       .nav-right nav {
         display: none;
@@ -706,8 +884,18 @@
         flex-direction: column;
         text-align: center;
       }
-      .footer-links a {
-        margin: 0 10px;
+      .footer-brand {
+        flex-direction: column;
+      }
+      .contact-bar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 440px) {
+      .socials-grid {
+        grid-template-columns: 1fr;
       }
     }
   </style>
@@ -716,16 +904,17 @@
 
   <header>
     <div class="container header-inner">
-      <div class="brand">
-        <img src="clean_circle_emblem.png" alt="Chanchiwawis Games Logo" onerror="handleImgFallback(this)">
+      <a href="#top" class="brand">
+        <img src="clean_circle_emblem.png" alt="Chanchiwawis Games" onerror="handleImgFallback(this)">
         <span class="brand-name">Chanchiwawis Games</span>
-      </div>
+      </a>
 
       <div class="nav-right">
         <nav>
           <ul>
-            <li><a href="#chanchiwawis-games" data-i18n="nav_about">Chanchiwawis Games</a></li>
+            <li><a href="#estudio" data-i18n="nav_about">Estudio</a></li>
             <li><a href="#juegos" data-i18n="nav_games">Juegos</a></li>
+            <li><a href="#redes" data-i18n="nav_socials">Redes</a></li>
             <li><a href="#contacto" data-i18n="nav_contact">Contacto</a></li>
           </ul>
         </nav>
@@ -738,17 +927,30 @@
     </div>
   </header>
 
-  <div class="hero-wrapper">
-    <img src="full_hero_banner.png" alt="Chanchiwawis Games Banner" class="hero-banner-img" onerror="handleImgFallback(this)">
-    <div class="hero-caption">
-      <p data-i18n="hero_desc">Desarrollo independiente de videojuegos.</p>
+  <div id="top" class="hero">
+    <img src="hero_panoramic.jpg" alt="Gameplay de The Last Tower" class="hero-bg" onerror="handleImgFallback(this)">
+    <div class="hero-shade"></div>
+    <div class="hero-inner">
+      <img src="clean_circle_emblem.png" alt="Chanchiwawis Games" class="hero-emblem" onerror="handleImgFallback(this)">
+      <h1 class="hero-title">Chanchiwawis Games</h1>
+      <div class="hero-rule"></div>
+      <p class="hero-sub" data-i18n="hero_desc">Desarrollo independiente de videojuegos. Sin relleno, directo a jugar.</p>
+      <div class="hero-actions">
+        <a href="#juegos" class="btn btn-gold" data-i18n="hero_cta_games">Ver juegos</a>
+        <a href="https://play.google.com/store/apps/details?id=com.chanchiwawis.thelasttower" target="_blank" rel="noopener" class="btn btn-outline">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.609 1.814L13.792 12 3.61 22.186a2.37 2.37 0 0 1-.498-1.454V3.268c0-.544.185-1.053.497-1.454zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/></svg>
+          <span>Google Play</span>
+        </a>
+      </div>
     </div>
   </div>
 
   <div class="container">
 
-    <section id="chanchiwawis-games">
-      <h2 class="section-title" data-i18n="section_about">Chanchiwawis Games</h2>
+    <section id="estudio">
+      <div class="section-head">
+        <h2 class="section-title" data-i18n="section_about">Chanchiwawis Games</h2>
+      </div>
 
       <div class="about-box">
         <img src="avatar.png" alt="Chanchiwawis Games" class="about-avatar" onerror="handleImgFallback(this)">
@@ -761,7 +963,9 @@
     </section>
 
     <section id="juegos">
-      <h2 class="section-title" data-i18n="section_games">Proyectos</h2>
+      <div class="section-head">
+        <h2 class="section-title" data-i18n="section_games">Proyectos</h2>
+      </div>
 
       <div class="games-list">
 
@@ -782,8 +986,14 @@
                 La idea nació de mi gusto por juegos como <em>Vampire Survivors</em> y <em>Brotato</em>, y por el género roguelite en general. Al ser mi primer proyecto, quise empezar con algo de este estilo que me divierte jugar.
               </div>
               <div class="game-links">
-                <a href="https://play.google.com/store/apps/details?id=com.chanchiwawis.thelasttower" target="_blank" rel="noopener" class="btn btn-gold" data-i18n="btn_playstore">Google Play Store</a>
-                <a href="https://www.youtube.com/@ChanchiwawisGames" target="_blank" rel="noopener" class="btn btn-outline" data-i18n="btn_youtube">YouTube</a>
+                <a href="https://play.google.com/store/apps/details?id=com.chanchiwawis.thelasttower" target="_blank" rel="noopener" class="btn btn-gold">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.609 1.814L13.792 12 3.61 22.186a2.37 2.37 0 0 1-.498-1.454V3.268c0-.544.185-1.053.497-1.454zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/></svg>
+                  <span data-i18n="btn_playstore">Google Play Store</span>
+                </a>
+                <a href="https://www.youtube.com/@ChanchiwawisGames" target="_blank" rel="noopener" class="btn btn-outline">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                  <span>YouTube</span>
+                </a>
               </div>
             </div>
           </div>
@@ -793,7 +1003,7 @@
               <div class="gallery-label" data-i18n="trailer_title">Tráiler Oficial</div>
               <div class="gallery-hint" data-i18n="trailer_hint">1080p · Con la música del juego</div>
             </div>
-            <video id="tlt-trailer" controls playsinline preload="metadata" poster="promo_01_es_full.jpg" style="width:100%; border-radius:8px; border:1px solid var(--surface-border-light); background:#000; display:block;">
+            <video id="tlt-trailer" class="trailer-frame" controls playsinline preload="metadata" poster="promo_01_es_full.jpg">
               <source id="tlt-trailer-src" src="trailer_es.mp4" type="video/mp4">
             </video>
           </div>
@@ -803,9 +1013,7 @@
               <div class="gallery-label" data-i18n="gallery_title">Material Oficial & Galería Interactiva</div>
               <div class="gallery-hint" data-i18n="gallery_hint">Haz clic en cualquier imagen para ampliar</div>
             </div>
-            <div class="gallery-grid" id="gallery-grid">
-              
-            </div>
+            <div class="gallery-grid" id="gallery-grid"></div>
           </div>
         </div>
 
@@ -827,8 +1035,14 @@
                 La inspiración viene de mi fascinación por las atmósferas oscuras y por <em>Epic Mickey</em> (Disney), uno de mis juegos favoritos de la infancia. Es un proyecto desarrollado en 3D con Godot Engine y Blender que aún está en producción activa.
               </div>
               <div class="game-links">
-                <a href="https://www.youtube.com/@ChanchiwawisGames" target="_blank" rel="noopener" class="btn btn-outline" data-i18n="btn_updates">Avances en YouTube</a>
-                <a href="https://discord.gg/jdRTUF8zDM" target="_blank" rel="noopener" class="btn btn-outline">Discord</a>
+                <a href="https://www.youtube.com/@ChanchiwawisGames" target="_blank" rel="noopener" class="btn btn-outline">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                  <span data-i18n="btn_updates">Avances en YouTube</span>
+                </a>
+                <a href="https://discord.gg/jdRTUF8zDM" target="_blank" rel="noopener" class="btn btn-outline">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+                  <span>Discord</span>
+                </a>
               </div>
             </div>
           </div>
@@ -837,26 +1051,78 @@
       </div>
     </section>
 
-    <section id="contacto">
-      <h2 class="section-title" data-i18n="section_contact">Contacto y Enlaces</h2>
+    <section id="redes">
+      <div class="section-head">
+        <h2 class="section-title" data-i18n="section_socials">Redes Sociales</h2>
+        <span class="section-note" data-i18n="socials_note">Avances, parches y clips de desarrollo.</span>
+      </div>
 
-      <div class="contact-columns">
-        <div class="contact-col">
+      <div class="socials-grid">
+        <a class="social-card yt" href="https://www.youtube.com/@ChanchiwawisGames" target="_blank" rel="noopener">
+          <span class="social-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          </span>
+          <span class="social-meta">
+            <span class="social-name">YouTube</span>
+            <span class="social-handle">@ChanchiwawisGames</span>
+          </span>
+        </a>
+
+        <a class="social-card tt" href="https://www.tiktok.com/@chanchiwawisgames" target="_blank" rel="noopener">
+          <span class="social-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+          </span>
+          <span class="social-meta">
+            <span class="social-name">TikTok</span>
+            <span class="social-handle">@chanchiwawisgames</span>
+          </span>
+        </a>
+
+        <a class="social-card ig" href="https://www.instagram.com/chanchiwawisgames/" target="_blank" rel="noopener">
+          <span class="social-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+          </span>
+          <span class="social-meta">
+            <span class="social-name">Instagram</span>
+            <span class="social-handle">@chanchiwawisgames</span>
+          </span>
+        </a>
+
+        <a class="social-card x" href="https://x.com/ChanchiwawisDev" target="_blank" rel="noopener">
+          <span class="social-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </span>
+          <span class="social-meta">
+            <span class="social-name">X</span>
+            <span class="social-handle">@ChanchiwawisDev</span>
+          </span>
+        </a>
+
+        <a class="social-card dc" href="https://discord.gg/jdRTUF8zDM" target="_blank" rel="noopener">
+          <span class="social-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+          </span>
+          <span class="social-meta">
+            <span class="social-name">Discord</span>
+            <span class="social-handle">discord.gg/jdRTUF8zDM</span>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <section id="contacto">
+      <div class="section-head">
+        <h2 class="section-title" data-i18n="section_contact">Contacto</h2>
+      </div>
+
+      <div class="contact-bar">
+        <div class="contact-bar-info">
           <h4 data-i18n="contact_email_title">Correo Oficial</h4>
           <p data-i18n="contact_email_desc">Para contacto comercial, dudas o reportes.</p>
-          <a href="mailto:chanchibussines@gmail.com">chanchibussines@gmail.com</a>
         </div>
-
-        <div class="contact-col">
-          <h4>Discord</h4>
-          <p data-i18n="contact_discord_desc">Comunidad oficial, feedback y novedades.</p>
-          <a href="https://discord.gg/jdRTUF8zDM" target="_blank" rel="noopener">discord.gg/jdRTUF8zDM</a>
-        </div>
-
-        <div class="contact-col">
-          <h4>YouTube</h4>
-          <p data-i18n="contact_yt_desc">Trailers y notas de actualización en video.</p>
-          <a href="https://www.youtube.com/@ChanchiwawisGames" target="_blank" rel="noopener">@ChanchiwawisGames</a>
+        <div class="contact-bar-actions">
+          <a href="mailto:chanchibussines@gmail.com" class="contact-email-link">chanchibussines@gmail.com</a>
+          <button type="button" id="copy-email-btn" class="btn btn-outline" onclick="copyEmail()" data-i18n="btn_copy">Copiar</button>
         </div>
       </div>
     </section>
@@ -865,9 +1131,29 @@
 
   <footer>
     <div class="container footer-inner">
-      <span>&copy; 2026 Chanchiwawis Games</span>
+      <div class="footer-brand">
+        <span>&copy; 2026 Chanchiwawis Games</span>
+        <div class="footer-socials">
+          <a href="https://www.youtube.com/@ChanchiwawisGames" target="_blank" rel="noopener" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@chanchiwawisgames" target="_blank" rel="noopener" aria-label="TikTok">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/chanchiwawisgames/" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+          </a>
+          <a href="https://x.com/ChanchiwawisDev" target="_blank" rel="noopener" aria-label="X">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <a href="https://discord.gg/jdRTUF8zDM" target="_blank" rel="noopener" aria-label="Discord">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+          </a>
+        </div>
+      </div>
       <div class="footer-links">
         <a href="privacy.html" data-i18n="footer_privacy">Políticas de Privacidad</a>
+        <a href="terms.html" data-i18n="footer_terms">Términos</a>
       </div>
     </div>
   </footer>
@@ -972,6 +1258,21 @@
       }
     }
 
+    function copyEmail() {
+      const email = 'chanchibussines@gmail.com';
+      const btn = document.getElementById('copy-email-btn');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(() => {
+          if (btn) {
+            btn.textContent = currentLang === 'en' ? 'Copied' : 'Copiado';
+            setTimeout(() => {
+              btn.textContent = STRINGS[currentLang].btn_copy;
+            }, 1800);
+          }
+        });
+      }
+    }
+
     function openSingleImage(src, title_es, title_en, desc_es, desc_en) {
       document.getElementById('lightbox-img').src = src;
       document.getElementById('lightbox-title').textContent = currentLang === 'en' ? title_en : title_es;
@@ -982,9 +1283,7 @@
       if (prevBtn) prevBtn.style.display = 'none';
       if (nextBtn) nextBtn.style.display = 'none';
       if (counter) counter.style.display = 'none';
-
-      const modal = document.getElementById('lightbox-modal');
-      modal.classList.add('active');
+      document.getElementById('lightbox-modal').classList.add('active');
       document.body.style.overflow = 'hidden';
     }
 
@@ -997,21 +1296,17 @@
       if (counter) counter.style.display = 'block';
       currentLightboxIdx = idx;
       updateLightboxContent();
-      const modal = document.getElementById('lightbox-modal');
-      modal.classList.add('active');
+      document.getElementById('lightbox-modal').classList.add('active');
       document.body.style.overflow = 'hidden';
     }
 
     function closeLightbox() {
-      const modal = document.getElementById('lightbox-modal');
-      modal.classList.remove('active');
+      document.getElementById('lightbox-modal').classList.remove('active');
       document.body.style.overflow = '';
     }
 
     function onLightboxBackdropClick(e) {
-      if (e.target.id === 'lightbox-modal') {
-        closeLightbox();
-      }
+      if (e.target.id === 'lightbox-modal') closeLightbox();
     }
 
     function prevLightbox(e) {
@@ -1028,16 +1323,14 @@
 
     function updateLightboxContent() {
       const item = GALLERY_ITEMS[currentLightboxIdx];
-      const fullSrc = `${item.id}_${currentLang}_full.jpg`;
-      document.getElementById('lightbox-img').src = fullSrc;
+      document.getElementById('lightbox-img').src = `${item.id}_${currentLang}_full.jpg`;
       document.getElementById('lightbox-title').textContent = currentLang === 'en' ? item.title_en : item.title_es;
       document.getElementById('lightbox-desc').textContent = currentLang === 'en' ? item.desc_en : item.desc_es;
       document.getElementById('lightbox-counter').textContent = `${currentLightboxIdx + 1} / ${GALLERY_ITEMS.length}`;
     }
 
     document.addEventListener('keydown', (e) => {
-      const modal = document.getElementById('lightbox-modal');
-      if (!modal.classList.contains('active')) return;
+      if (!document.getElementById('lightbox-modal').classList.contains('active')) return;
       if (e.key === 'Escape') closeLightbox();
       if (e.key === 'ArrowLeft') prevLightbox();
       if (e.key === 'ArrowRight') nextLightbox();
@@ -1045,16 +1338,19 @@
 
     const STRINGS = {
       es: {
+        nav_about: "Estudio",
         nav_games: "Juegos",
-        nav_about: "Chanchiwawis Games",
+        nav_socials: "Redes",
         nav_contact: "Contacto",
-        hero_desc: "Desarrollo independiente de videojuegos.",
+        hero_desc: "Desarrollo independiente de videojuegos. Sin relleno, directo a jugar.",
+        hero_cta_games: "Ver juegos",
+        section_about: "Chanchiwawis Games",
+        studio_desc: "Es el sello independiente que da vida a mis proyectos. La filosofía es clara y honesta: crear videojuegos con identidad propia, mecánicas profundas y cero sistemas abusivos. Cada lanzamiento, desde la supervivencia contra hordas en <em>The Last Tower</em> hasta la exploración gótica en <em>The Transmuter</em>, busca ofrecer diversión directa y una conexión transparente y cercana con la comunidad.",
         section_games: "Proyectos",
         tlt_status: "Disponible en Google Play",
         tlt_desc: "Un juego de supervivencia contra hordas y defensa de torres. Construye mejoras para el bastión, desbloquea personajes y resiste oleadas infinitas de enemigos.",
         tlt_story: "La idea nació de mi gusto por juegos como <em>Vampire Survivors</em> y <em>Brotato</em>, y por el género roguelite en general. Al ser mi primer proyecto, quise empezar con algo de este estilo que me divierte jugar.",
         btn_playstore: "Google Play Store",
-        btn_youtube: "YouTube",
         gallery_title: "Material Oficial & Galería Interactiva",
         gallery_hint: "Haz clic en cualquier imagen para ampliar",
         trailer_title: "Tráiler Oficial",
@@ -1064,26 +1360,29 @@
         transmuter_desc: "Una odisea 3D jugable tanto en tercera como en primera persona, ambientada en un universo de fantasía oscura y terror cósmico medieval. El Gran Castillo de los Sellos fue erigido como un ancla sobre una singularidad dimensional devoradora de reinos. Explora catacumbas anegadas, torres vertiginosas y cumbres heladas, dominando la alquimia y desentrañando el misterio del Gran Reloj y la hora inexistente.",
         transmuter_story: "La inspiración viene de mi fascinación por las atmósferas oscuras y por <em>Epic Mickey</em> (Disney), uno de mis juegos favoritos de la infancia. Es un proyecto desarrollado en 3D con Godot Engine y Blender que aún está en producción activa.",
         btn_updates: "Avances en YouTube",
-        section_about: "Chanchiwawis Games",
-        studio_desc: "Es el sello independiente que da vida a mis proyectos. La filosofía es clara y honesta: crear videojuegos con identidad propia, mecánicas profundas y cero sistemas abusivos. Cada lanzamiento, desde la supervivencia contra hordas en <em>The Last Tower</em> hasta la exploración gótica en <em>The Transmuter</em>, busca ofrecer diversión directa y una conexión transparente y cercana con la comunidad.",
-        section_contact: "Contacto y Enlaces",
+        section_socials: "Redes Sociales",
+        socials_note: "Avances, parches y clips de desarrollo.",
+        section_contact: "Contacto",
         contact_email_title: "Correo Oficial",
         contact_email_desc: "Para contacto comercial, dudas o reportes.",
-        contact_discord_desc: "Comunidad oficial, feedback y novedades.",
-        contact_yt_desc: "Trailers y notas de actualización en video.",
-        footer_privacy: "Políticas de Privacidad"
+        btn_copy: "Copiar",
+        footer_privacy: "Políticas de Privacidad",
+        footer_terms: "Términos"
       },
       en: {
+        nav_about: "Studio",
         nav_games: "Games",
-        nav_about: "Chanchiwawis Games",
+        nav_socials: "Socials",
         nav_contact: "Contact",
-        hero_desc: "Independent game development.",
+        hero_desc: "Independent game development. Straight to the fun.",
+        hero_cta_games: "View games",
+        section_about: "Chanchiwawis Games",
+        studio_desc: "The indie studio identity behind all my projects. The core philosophy is straightforward and honest: crafting games with soul, deep mechanics, and zero predatory design. Every release—from the intense horde survival in <em>The Last Tower</em> to the dark alchemical exploration in <em>The Transmuter</em>—is built to deliver pure fun and open, transparent communication with players.",
         section_games: "Projects",
         tlt_status: "Available on Google Play",
         tlt_desc: "A horde survival and tower defense game. Upgrade your bastion, unlock characters, and withstand endless waves of enemies.",
         tlt_story: "The idea came from my love for games like <em>Vampire Survivors</em> and <em>Brotato</em>, and the roguelite genre as a whole. As my first project, I wanted to start with a genre I genuinely enjoy playing.",
         btn_playstore: "Google Play Store",
-        btn_youtube: "YouTube",
         gallery_title: "Official Artwork & Interactive Gallery",
         gallery_hint: "Click any image to enlarge",
         trailer_title: "Official Trailer",
@@ -1093,14 +1392,14 @@
         transmuter_desc: "A 3D odyssey playable in both third and first-person perspectives, set in a world of dark fantasy and medieval cosmic horror. The Great Castle of Sigils was forged as an anchor over a realm-devouring singularity. Explore flooded catacombs, vertiginous gothic towers, and frozen peaks, mastering alchemy and unraveling the mystery of the Great Clock and the non-existent hour.",
         transmuter_story: "The inspiration comes from my fascination with dark atmospheres and <em>Epic Mickey</em> (Disney), one of my childhood favorite games. It is a 3D project being built with Godot Engine and Blender that is currently in active development.",
         btn_updates: "Updates on YouTube",
-        section_about: "Chanchiwawis Games",
-        studio_desc: "The indie studio identity behind all my projects. The core philosophy is straightforward and honest: crafting games with soul, deep mechanics, and zero predatory design. Every release—from the intense horde survival in <em>The Last Tower</em> to the dark alchemical exploration in <em>The Transmuter</em>—is built to deliver pure fun and open, transparent communication with players.",
-        section_contact: "Contact & Links",
+        section_socials: "Socials",
+        socials_note: "Dev clips, updates, and patch notes.",
+        section_contact: "Contact",
         contact_email_title: "Official Email",
         contact_email_desc: "For business inquiries, questions, or bug reports.",
-        contact_discord_desc: "Official community, feedback, and updates.",
-        contact_yt_desc: "Trailers and video patch notes.",
-        footer_privacy: "Privacy Policy"
+        btn_copy: "Copy",
+        footer_privacy: "Privacy Policy",
+        footer_terms: "Terms"
       }
     };
 
@@ -1129,8 +1428,7 @@
           tr.load();
         }
       }
-      const modal = document.getElementById('lightbox-modal');
-      if (modal && modal.classList.contains('active')) {
+      if (document.getElementById('lightbox-modal').classList.contains('active')) {
         updateLightboxContent();
       }
     }
@@ -1138,16 +1436,11 @@
     function detectSmartLanguage() {
       const saved = localStorage.getItem('preferred_lang');
       if (saved) return saved;
-      
       const userLang = (navigator.language || navigator.userLanguage || '').toLowerCase();
-      if (userLang.startsWith('es') || userLang.startsWith('pt')) {
-        return 'es';
-      }
-      return 'en';
+      return (userLang.startsWith('es') || userLang.startsWith('pt')) ? 'es' : 'en';
     }
 
-    const initialLang = detectSmartLanguage();
-    setLang(initialLang);
+    setLang(detectSmartLanguage());
   </script>
 
 </body>
