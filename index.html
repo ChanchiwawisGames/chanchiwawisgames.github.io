@@ -488,21 +488,80 @@
       color: var(--text-dim);
     }
 
+    .trailer-panel {
+      position: relative;
+      padding: 12px;
+      border-radius: 10px;
+      background: #080c15;
+      border: 1px solid rgba(245, 184, 65, 0.28);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.52);
+    }
+
+    .trailer-panel::before,
+    .trailer-panel::after {
+      content: "";
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-color: rgba(245, 184, 65, 0.72);
+      border-style: solid;
+      pointer-events: none;
+    }
+
+    .trailer-panel::before {
+      top: 5px;
+      left: 5px;
+      border-width: 2px 0 0 2px;
+    }
+
+    .trailer-panel::after {
+      bottom: 5px;
+      right: 5px;
+      border-width: 0 2px 2px 0;
+    }
+
     .trailer-frame {
       width: 100%;
-      border-radius: 8px;
-      border: 1px solid var(--surface-border-light);
+      border-radius: 6px;
+      border: 1px solid var(--surface-border);
       background: #000;
       display: block;
     }
 
+    .gallery-strip-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .gallery-viewport {
+      overflow-x: auto;
+      overflow-y: hidden;
+      flex: 1;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      cursor: grab;
+      padding: 4px 0;
+    }
+
+    .gallery-viewport::-webkit-scrollbar {
+      display: none;
+    }
+
+    .gallery-viewport:active {
+      cursor: grabbing;
+    }
+
     .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      display: flex;
+      flex-wrap: nowrap;
       gap: 14px;
+      width: max-content;
     }
 
     .gallery-item {
+      flex: 0 0 296px;
       border-radius: 7px;
       overflow: hidden;
       border: 1px solid var(--surface-border);
@@ -510,6 +569,28 @@
       position: relative;
       cursor: pointer;
       transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .gallery-nav-btn {
+      flex: 0 0 36px;
+      height: 36px;
+      border-radius: 6px;
+      border: 1px solid var(--surface-border-light);
+      background: #0c1322;
+      color: #e6edf7;
+      font-size: 1.2rem;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color 0.15s, color 0.15s, background 0.15s;
+    }
+
+    .gallery-nav-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: #141d31;
     }
 
     .gallery-item:hover {
@@ -549,7 +630,7 @@
     /* SOCIALS */
     .socials-grid {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 14px;
     }
 
@@ -622,6 +703,7 @@
     .social-card.ig { --accent: #e1306c; }
     .social-card.x  { --accent: #f8fafc; }
     .social-card.dc { --accent: #5865f2; }
+    .social-card.itch { --accent: #fa5c5c; }
 
     /* CONTACT */
     .contact-bar {
@@ -879,8 +961,8 @@
       .game-thumb, .about-avatar {
         margin: 0 auto;
       }
-      .gallery-grid {
-        grid-template-columns: 1fr;
+      .gallery-item {
+        flex: 0 0 248px;
       }
       .socials-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -1011,17 +1093,25 @@
               <div class="gallery-label" data-i18n="trailer_title">Tráiler Oficial</div>
               <div class="gallery-hint" data-i18n="trailer_hint">1080p · Con la música del juego</div>
             </div>
-            <video id="tlt-trailer" class="trailer-frame" controls playsinline preload="metadata" poster="promo_01_es_full.jpg">
-              <source id="tlt-trailer-src" src="trailer_es.mp4" type="video/mp4">
-            </video>
+            <div class="trailer-panel">
+              <video id="tlt-trailer" class="trailer-frame" controls playsinline preload="metadata" poster="promo_01_es_full.jpg">
+                <source id="tlt-trailer-src" src="trailer_es.mp4" type="video/mp4">
+              </video>
+            </div>
           </div>
 
           <div class="game-gallery">
             <div class="gallery-header-row">
               <div class="gallery-label" data-i18n="gallery_title">Material Oficial & Galería Interactiva</div>
-              <div class="gallery-hint" data-i18n="gallery_hint">Haz clic en cualquier imagen para ampliar</div>
+              <div class="gallery-hint" data-i18n="gallery_hint">Desliza o usa las flechas · Clic para ampliar</div>
             </div>
-            <div class="gallery-grid" id="gallery-grid"></div>
+            <div class="gallery-strip-wrap">
+              <button type="button" class="gallery-nav-btn" aria-label="Anterior" onclick="scrollGalleryStrip(-1)">&#8249;</button>
+              <div class="gallery-viewport" id="gallery-viewport">
+                <div class="gallery-grid" id="gallery-grid"></div>
+              </div>
+              <button type="button" class="gallery-nav-btn" aria-label="Siguiente" onclick="scrollGalleryStrip(1)">&#8250;</button>
+            </div>
           </div>
         </div>
 
@@ -1115,6 +1205,16 @@
             <span class="social-handle">discord.gg/5MP9VkPbPc</span>
           </span>
         </a>
+
+        <a class="social-card itch" href="https://chanchiwawisgames.itch.io" target="_blank" rel="noopener">
+          <span class="social-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.13 1.338C2.08 1.96.02 4.328 0 4.95v1.03c0 1.303 1.22 2.45 2.325 2.45 1.33 0 2.436-1.102 2.436-2.41 0 1.308 1.07 2.41 2.4 2.41 1.328 0 2.362-1.102 2.362-2.41 0 1.308 1.137 2.41 2.466 2.41h.024c1.33 0 2.466-1.102 2.466-2.41 0 1.308 1.034 2.41 2.363 2.41 1.33 0 2.4-1.102 2.4-2.41 0 1.308 1.106 2.41 2.435 2.41C22.78 8.43 24 7.282 24 5.98V4.95c-.02-.62-2.082-2.99-3.13-3.612-3.253-.114-5.508-.134-8.87-.133-3.362 0-7.945.053-8.87.133zm6.376 6.477a2.74 2.74 0 0 1-.468.602c-.5.49-1.19.795-1.947.795a2.786 2.786 0 0 1-1.95-.795c-.182-.178-.32-.37-.446-.59-.127.222-.303.412-.486.59a2.788 2.788 0 0 1-1.95.795c-.092 0-.187-.025-.264-.052-.107 1.113-.152 2.176-.168 2.95v.005l-.006 1.167c.02 2.334-.23 7.564 1.03 8.85 1.952.454 5.545.662 9.15.663 3.605 0 7.198-.21 9.15-.664 1.26-1.284 1.01-6.514 1.03-8.848l-.006-1.167v-.004c-.016-.775-.06-1.838-.168-2.95-.077.026-.172.05-.263.05a2.788 2.788 0 0 1-1.95-.794c-.184-.178-.36-.368-.487-.59-.126.22-.264.412-.446.59a2.786 2.786 0 0 1-1.95.795c-.757 0-1.446-.304-1.946-.795a2.75 2.75 0 0 1-.47-.602 2.735 2.735 0 0 1-.46.602c-.5.49-1.19.795-1.947.795h-.024c-.757 0-1.446-.304-1.946-.795a2.737 2.737 0 0 1-.46-.602zm-.884 2.11c.546.02 1.09.252 1.484.742l.014.018c.197-.026.583-.06 1.044-.06h1.7c.46 0 .847.034 1.044.06l.014-.018c.393-.49.938-.722 1.484-.742.545-.02 1.08.174 1.49.64.57.648 1.288 2.15 1.838 4.132.426 1.535.752 3.128-.236 3.743-1.015.632-2.06.03-2.615-.79-.47-.693-.805-1.39-1.264-1.82-.243-.228-.563-.35-.932-.35h-1.862c-.37 0-.69.122-.932.35-.46.43-.795 1.127-1.264 1.82-.555.82-1.6 1.422-2.615.79-.988-.615-.662-2.208-.236-3.743.55-1.982 1.267-3.484 1.838-4.132.41-.466.945-.66 1.49-.64zM12 12.186h-.006l-2.01 2.01h1.11v1.454h1.812v-1.454h1.11z"/></svg>
+          </span>
+          <span class="social-meta">
+            <span class="social-name">itch.io</span>
+            <span class="social-handle">chanchiwawisgames.itch.io</span>
+          </span>
+        </a>
       </div>
     </section>
 
@@ -1156,6 +1256,9 @@
           </a>
           <a href="https://discord.gg/5MP9VkPbPc" target="_blank" rel="noopener" aria-label="Discord">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+          </a>
+          <a href="https://chanchiwawisgames.itch.io" target="_blank" rel="noopener" aria-label="itch.io">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.13 1.338C2.08 1.96.02 4.328 0 4.95v1.03c0 1.303 1.22 2.45 2.325 2.45 1.33 0 2.436-1.102 2.436-2.41 0 1.308 1.07 2.41 2.4 2.41 1.328 0 2.362-1.102 2.362-2.41 0 1.308 1.137 2.41 2.466 2.41h.024c1.33 0 2.466-1.102 2.466-2.41 0 1.308 1.034 2.41 2.363 2.41 1.33 0 2.4-1.102 2.4-2.41 0 1.308 1.106 2.41 2.435 2.41C22.78 8.43 24 7.282 24 5.98V4.95c-.02-.62-2.082-2.99-3.13-3.612-3.253-.114-5.508-.134-8.87-.133-3.362 0-7.945.053-8.87.133zm6.376 6.477a2.74 2.74 0 0 1-.468.602c-.5.49-1.19.795-1.947.795a2.786 2.786 0 0 1-1.95-.795c-.182-.178-.32-.37-.446-.59-.127.222-.303.412-.486.59a2.788 2.788 0 0 1-1.95.795c-.092 0-.187-.025-.264-.052-.107 1.113-.152 2.176-.168 2.95v.005l-.006 1.167c.02 2.334-.23 7.564 1.03 8.85 1.952.454 5.545.662 9.15.663 3.605 0 7.198-.21 9.15-.664 1.26-1.284 1.01-6.514 1.03-8.848l-.006-1.167v-.004c-.016-.775-.06-1.838-.168-2.95-.077.026-.172.05-.263.05a2.788 2.788 0 0 1-1.95-.794c-.184-.178-.36-.368-.487-.59-.126.22-.264.412-.446.59a2.786 2.786 0 0 1-1.95.795c-.757 0-1.446-.304-1.946-.795a2.75 2.75 0 0 1-.47-.602 2.735 2.735 0 0 1-.46.602c-.5.49-1.19.795-1.947.795h-.024c-.757 0-1.446-.304-1.946-.795a2.737 2.737 0 0 1-.46-.602zm-.884 2.11c.546.02 1.09.252 1.484.742l.014.018c.197-.026.583-.06 1.044-.06h1.7c.46 0 .847.034 1.044.06l.014-.018c.393-.49.938-.722 1.484-.742.545-.02 1.08.174 1.49.64.57.648 1.288 2.15 1.838 4.132.426 1.535.752 3.128-.236 3.743-1.015.632-2.06.03-2.615-.79-.47-.693-.805-1.39-1.264-1.82-.243-.228-.563-.35-.932-.35h-1.862c-.37 0-.69.122-.932.35-.46.43-.795 1.127-1.264 1.82-.555.82-1.6 1.422-2.615.79-.988-.615-.662-2.208-.236-3.743.55-1.982 1.267-3.484 1.838-4.132.41-.466.945-.66 1.49-.64zM12 12.186h-.006l-2.01 2.01h1.11v1.454h1.812v-1.454h1.11z"/></svg>
           </a>
         </div>
       </div>
@@ -1236,6 +1339,13 @@
         title_en: "The Last Tower: Horde Defense",
         desc_es: "Arte oficial de la ficha en Google Play Store.",
         desc_en: "Official feature banner on Google Play Store."
+      },
+      {
+        id: "promo_08",
+        title_es: "Evolución de la Horda",
+        title_en: "Adaptive Horde Evolution",
+        desc_es: "Cuando te vuelves muy fuerte, los enemigos evolucionan (hasta Nivel 20), copian hasta 7 poderes reales y aumentan sus recompensas de XP y Chatarra.",
+        desc_en: "When you get too strong, enemies evolve (up to Tier 20), copy up to 7 real player powers, and grant bonus XP and Scrap rewards."
       }
     ];
 
@@ -1245,16 +1355,65 @@
     function renderGalleryGrid() {
       const grid = document.getElementById('gallery-grid');
       if (!grid) return;
-      grid.innerHTML = GALLERY_ITEMS.map((item, idx) => {
+      const makeCards = (items) => items.map((item, idx) => {
+        const realIdx = idx % GALLERY_ITEMS.length;
         const thumbSrc = `${item.id}_${currentLang}_thumb.jpg`;
         const title = currentLang === 'en' ? item.title_en : item.title_es;
         return `
-          <div class="gallery-item" onclick="openLightbox(${idx})">
-            <img src="${thumbSrc}" alt="${title}" onerror="handleImgFallback(this)">
+          <div class="gallery-item" onclick="openLightbox(${realIdx})">
+            <img src="${thumbSrc}" alt="${title}" draggable="false" onerror="handleImgFallback(this)">
             <div class="gallery-item-overlay">${title}</div>
           </div>
         `;
       }).join('');
+      grid.innerHTML = makeCards(GALLERY_ITEMS.concat(GALLERY_ITEMS));
+      initInfiniteGalleryStrip();
+    }
+
+    let _stripInit = false;
+    function scrollGalleryStrip(dir) {
+      const vp = document.getElementById('gallery-viewport');
+      if (!vp) return;
+      const step = 310;
+      const half = vp.scrollWidth / 2;
+      if (dir < 0 && vp.scrollLeft <= 10) {
+        vp.scrollLeft += half;
+      } else if (dir > 0 && vp.scrollLeft >= half - 10) {
+        vp.scrollLeft -= half;
+      }
+      vp.scrollBy({ left: dir * step, behavior: 'smooth' });
+    }
+
+    function initInfiniteGalleryStrip() {
+      if (_stripInit) return;
+      const vp = document.getElementById('gallery-viewport');
+      if (!vp) return;
+      _stripInit = true;
+      let isDown = false;
+      let startX = 0;
+      let startScroll = 0;
+      const wrapScroll = () => {
+        const half = vp.scrollWidth / 2;
+        if (half <= 0) return;
+        if (vp.scrollLeft >= half) {
+          vp.scrollLeft -= half;
+        } else if (vp.scrollLeft < 0) {
+          vp.scrollLeft += half;
+        }
+      };
+      vp.addEventListener('scroll', wrapScroll, { passive: true });
+      vp.addEventListener('mousedown', (e) => {
+        isDown = true;
+        startX = e.pageX - vp.offsetLeft;
+        startScroll = vp.scrollLeft;
+      });
+      window.addEventListener('mouseup', () => { isDown = false; });
+      vp.addEventListener('mousemove', (e) => {
+        if (!isDown) return;
+        e.preventDefault();
+        const x = e.pageX - vp.offsetLeft;
+        vp.scrollLeft = startScroll - (x - startX) * 1.15;
+      });
     }
 
     function handleImgFallback(img) {
